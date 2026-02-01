@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تميّز | منصة المسابقات المدرسية — النسخة النهائية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== RESET ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    /* ========== DESIGN SYSTEM ========== */
+    :root {
+      --primary: #2563eb;
+      --secondary: #16a34a;
+      --gold: #c9a227;
+      --bg: #0f172a;
+      --card: #0b1220;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --accent: #7c3aed;
+    }
+    body.theme-light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    /* ========== GLOBAL ========== */
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background .25s ease, color .25s ease;
+      overflow-x: hidden;
+    }
+    .container { width: min(1120px, 92%); margin: auto; }
+    h1, h2 { font-weight: 800; margin-bottom: .5rem; }
+    .lead { color: var(--muted); margin-bottom: 1.5rem; }
+    .muted { color: var(--muted); }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      background: radial-gradient(600px 200px at 15% 0%, #0d1b3f, transparent),
+                  radial-gradient(600px 200px at 85% 0%, #0b1220, transparent),
+                  linear-gradient(90deg, #0d1b3f, #0b1220);
+      color: #fff;
+      border-bottom: 1px solid #1f2937;
+      position: sticky; top: 0; z-index: 9999;
+    }
+    .navbar .container {
+      display: flex; justify-content: space-between; align-items: center; padding: .85rem 0;
+    }
+    .logo { font-size: 1.6rem; letter-spacing: .4px; display: flex; align-items: center; gap: .5rem; }
+    .logo .spark { width: 10px; height: 10px; background: var(--secondary); border-radius: 50%; box-shadow: 0 0 12px var(--secondary); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5)} }
+
+    .nav { display: flex; gap: .35rem; flex-wrap: wrap; }
+    .nav-link {
+      background: transparent; border: 1px solid transparent; color: #fff;
+      padding: .45rem .85rem; cursor: pointer; border-radius: 10px; font-weight: 700;
+      transition: all .2s ease;
+    }
+    .nav-link:hover { border-color: rgba(255,255,255,.25); }
+    .nav-link.active { background: rgba(37,99,235,.25); border-color: rgba(37,99,235,.35); }
+
+    .switch {
+      display: inline-flex; align-items: center; gap: .4rem; color: #fff;
+      border: 1px solid rgba(255,255,255,.15); padding: .35rem .6rem; border-radius: 10px;
+    }
+
+    /* ========== PAGES ========== */
+    .page { display: none; padding: 3rem 0; }
+    .page.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from {opacity:0; transform: translateY(12px);} to {opacity:1; transform: translateY(0);} }
+
+    /* ========== BUTTONS ========== */
+    .btn { padding: .75rem 1.2rem; border-radius: var(--radius); border: none; font-weight: 800; cursor: pointer; transition: transform .06s ease, box-shadow .25s ease; }
+    .btn:active { transform: scale(.98); }
+    .btn.primary { background: var(--primary); color: #fff; box-shadow: var(--shadow); }
+    .btn.success { background: var(--secondary); color: #fff; box-shadow: var(--shadow); }
+    .btn.outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .btn.warning { background: var(--gold); color: #1f2937; box-shadow: var(--shadow); }
+
+    /* ========== CARDS ========== */
+    .card {
+      background: var(--card); padding: 1.4rem; border-radius: var(--radius);
+      box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.06);
+    }
+
+    /* ========== GRID ========== */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+    /* ========== FORM ========== */
+    form label { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; font-weight: 700; }
+    input, select, textarea {
+      padding: .65rem; border-radius: 10px; border: 1px solid #334155;
+      background: transparent; color: var(--text);
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    textarea { min-height: 120px; }
+
+    /* ========== TABLE ========== */
+    .table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    }
+    .table th, .table td { padding: .8rem; text-align: center; border-bottom: 1px solid #1f2937; }
+    .table th { background: #0b1a33; color: #cbd5e1; }
+
+    /* ========== DASHBOARD ========== */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .stat { background: var(--card); padding: 1.5rem; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .stat span { font-size: 2rem; font-weight: 800; color: var(--secondary); }
+    .stat::after { content:''; position: absolute; bottom:-40px; left:-40px; width:120px; height:120px; background: radial-gradient(120px 120px at 50% 50%, var(--accent), transparent); filter: blur(30px); opacity: .35; }
+
+    /* ========== BADGE ========== */
+    .badge { display: inline-block; background: #1e293b; color: #e5e7eb; padding: .35rem .6rem; border-radius: 10px; border: 1px solid #334155; font-weight: 800; }
+    .badge.gold { background: #3b2f0c; border-color: #c9a227; color: #fef3c7; }
+    .badge.green { background: #052e1a; border-color: #16a34a; color: #caffd5; }
+    .badge.blue { background: #0b1a33; border-color: #2563eb; color: #dbeafe; }
+
+    /* ========== PROGRESS ========== */
+    .progress { height: 10px; width: 100%; background: #0b1a33; border-radius: 999px; overflow: hidden; }
+    .progress > div { height: 100%; background: linear-gradient(90deg,#16a34a,#22c55e); width: 0%; transition: width .4s ease; }
+
+    /* ========== FLOATING BAR ========== */
+    .fab {
+      position: fixed; bottom: 16px; left: 16px; display: flex; gap: .5rem; z-index: 9999;
+      background: #0b1a33; padding: .5rem .7rem; border-radius: 12px; border: 1px solid #1f2937;
+      box-shadow: var(--shadow);
+    }
+    .fab .btn { border-radius: 8px; padding: .5rem .8rem; }
+
+    /* ========== CONFETTI ========== */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
+    .confetti-piece {
+      position: absolute; width: 10px; height: 14px; opacity: .9;
+      animation: confetti 2.2s ease-out forwards;
+    }
+    @keyframes confetti { to { transform: translateY(100vh) rotate(720deg); opacity: 1; } }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(800px 240px at 20% 0%, rgba(37,99,235,.25), transparent),
+        radial-gradient(800px 240px at 80% 0%, rgba(124,58,237,.22), transparent);
+      border-bottom: 1px solid #1f2937;
+      padding: 3rem 0 2rem;
+    }
+    .hero .orb {
+      position: absolute; right: -80px; top: -80px; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(220px 220px at 50% 50%, rgba(201,162,39,.25), transparent);
+      filter: blur(20px); opacity: .6; animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(12px)} }
+  </style>
+</head>
+<body class="theme-light">
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <div class="container">
+      <h1 class="logo"><span class="spark"></span> تميّز</h1>
+
+      <nav class="nav">
+        <button data-page="home" class="nav-link active">الرئيسية</button>
+        <button data-page="competitions" class="nav-link">المسابقات</button>
+        <button data-page="register" class="nav-link">التسجيل</button>
+        <button data-page="results" class="nav-link">النتائج</button>
+        <button data-page="dashboard" class="nav-link">لوحة الطالب</button>
+        <button data-page="award" class="nav-link">المبدع الصغير</button>
+        <button data-page="about" class="nav-link">عن المنصة</button>
+        <button data-page="upcoming" class="nav-link">القادم</button>
+        <button data-page="hall" class="nav-link">قاعة الشرف</button>
+      </nav>
+
+      <div class="switch">
+        <small>الوضع</small>
+        <button id="toggleTheme" class="btn outline" style="padding:.35rem .7rem;">ليلي/نهاري</button>
+        <span id="badgeCount" class="badge gold" style="display:none;">0 إنجاز</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero card">
+        <div class="orb"></div>
+        <h2>منصة تميّز</h2>
+        <p class="lead">نظام ذكي لإدارة المسابقات المدرسية من التسجيل حتى الشهادات — بسرعة وبلا ورق وبأنيميشن أنيق.</p>
+        <div class="grid two" style="margin-top:1rem;">
+          <div class="card">
+            <h3>لماذا “تميّز”؟</h3>
+            <p class="muted">واجهة حديثة، Gamification، نتائج فورية، وشهادات PNG — كل شيء جاهز للعرض.</p>
+            <div class="actions" style="margin-top:.8rem;">
+              <button data-page="competitions" class="btn success">عرض المسابقات</button>
+              <button data-page="register" class="btn primary">سجّل الآن</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>إحصائيات فورية</h3>
+            <div class="stats" style="margin-top:.6rem;">
+              <div class="stat"><span id="countCompetitions">—</span><div class="muted">مسابقات</div></div>
+              <div class="stat"><span id="countStudents">—</span><div class="muted">طلاب</div></div>
+              <div class="stat"><span id="countScores">—</span><div class="muted">نتائج</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:1.2rem;">
+          <div class="card"><h4>Leaderboard</h4><p class="muted">منافسة ممتعة وميداليات ذهب/فضة/برونز.</p></div>
+          <div class="card"><h4>شهادة PNG</h4><p class="muted">تُولَّد محليًا باسم الطالب والدرجة.</p></div>
+          <div class="card"><h4>بادجات ونقاط</h4><p class="muted">تحفيز ذكي للتقدّم اليومي.</p></div>
+          <div class="card"><h4>تصدير/استيراد</h4><p class="muted">انقل بياناتك بين الأجهزة في ثوانٍ.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITIONS -->
+    <section id="competitions" class="page">
+      <h2>المسابقات المتاحة</h2>
+      <p class="lead">اختر مسابقتك وسجّل فورًا.</p>
+      <div id="competitionsList" class="grid"></div>
+      <div class="card" style="margin-top:1rem;">
+        <small class="muted">نسخة Front-End فقط — لا يوجد باك-إند أو قاعدة بيانات حقيقية.</small>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="page">
+      <h2>التسجيل في مسابقة</h2>
+      <p class="lead">املأ بياناتك بدقة لتحصل على نقاط وبادجات.</p>
+
+      <form id="registerForm" class="card">
+        <label>الاسم الكامل
+          <input type="text" name="name" placeholder="مثال: أحمد علي" required>
+        </label>
+        <label>البريد الإلكتروني
+          <input type="email" name="email" placeholder="student@example.com" required>
+        </label>
+        <label>الصف الدراسي
+          <select name="grade" required>
+            <option value="">اختر</option>
+            <option>الأول الثانوي</option>
+            <option>الثاني الثانوي</option>
+            <option>الثالث الثانوي</option>
+          </select>
+        </label>
+        <label>المسابقة
+          <select id="competitionSelect" name="competition" required></select>
+        </label>
+        <button class="btn primary">تسجيل</button>
+      </form>
+      <div id="formAlert" class="card" style="margin-top:.7rem; display:none;"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="page">
+      <h2>النتائج ومدرج الشرف</h2>
+      <p class="lead">ابحث، فلتر أعلى النتائج، وحمّل شهادة المشاركة.</p>
+
+      <div class="actions">
+        <input id="searchEmail" placeholder="ابحث بالبريد" style="flex:1; padding:.65rem; border-radius:10px; border:1px solid #334155; background:transparent; color:var(--text);">
+        <button class="btn outline" id="filterTop">أعلى 10</button>
+      </div>
+
+      <table class="table" style="margin-top:1rem;">
+        <thead>
+          <tr>
+            <th>الطالب</th>
+            <th>البريد</th>
+            <th>المسابقة</th>
+            <th>الدرجة</th>
+            <th>النسبة</th>
+            <th>شهادة</th>
+          </tr>
+        </thead>
+        <tbody id="resultsTable"></tbody>
+      </table>
+
+      <h3 style="margin-top:1.2rem;">Leaderboard — أفضل 20</h3>
+      <table class="table" style="margin-top:.5rem;">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الطالب</th>
+            <th>المسابقة</th>
+            <th>الدرجة</th>
+            <th>ميدالية</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard"></tbody>
+      </table>
+
+      <canvas id="certificateCanvas" width="1200" height="800" style="display:none;"></canvas>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+      <h2>لوحة الطالب</h2>
+      <p class="lead">تابع نقاطك وإنجازاتك ومشاركاتك.</p>
+
+      <div class="stats">
+        <div class="stat"><span id="points">0</span><div class="muted">نقاطك</div></div>
+        <div class="stat"><span id="badges">0</span><div class="muted">إنجازات</div></div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>إنجازاتك</h3>
+          <div id="studentBadges" style="margin-top:.6rem; display:flex; gap:.5rem; flex-wrap:wrap;"></div>
+        </div>
+        <div class="card">
+          <h3>مشاركاتك</h3>
+          <div id="studentActivities" style="margin-top:.6rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARD: الدولة للمبدع الصغير -->
+    <section id="award" class="page">
+      <h2>جائزة الدولة للمبدع الصغير</h2>
+      <p class="lead">تهدف الجائزة للاكتشاف المبكر للمواهب الصغيرة وتحفيز الطاقات الإبداعية في مجالات الثقافة والآداب والفنون والابتكار.</p>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>المجالات الرئيسية</h3>
+          <ul class="muted" style="line-height:2;">
+            <li>الآداب: الشعر، التأليف المسرحي، القصة.</li>
+            <li>الفنون: الغناء، العزف، الرسم.</li>
+            <li>الإبداع والابتكار: الابتكارات العلمية، التطبيقات والمواقع الإلكترونية.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>الموعد النهائي</h3>
+          <p class="muted">آخر موعد للتقديم: 31 ديسمبر 2025</p>
+          <div class="badge blue" style="font-size:1.1rem;" id="deadlineTimer">—</div>
+          <div class="actions" style="margin-top:.7rem;">
+            <a class="btn warning" href="https://www.ckp.eg/" target="_blank" rel="noopener">التقديم عبر الموقع الرسمي</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:1rem;">
+        <div class="card">
+          <h3>قوالب سريعة — الآداب</h3>
+          <p class="muted">ابدأ بمسودة جاهزة لقصّة أو مسرحية أو شعر.</p>
+          <form id="literatureForm" style="margin-top:.6rem;">
+            <label>العنوان<input name="title" placeholder="عنوان العمل" required></label>
+            <label>النوع
+              <select name="type" required>
+                <option value="">اختر</option>
+                <option>قصة قصيرة</option>
+                <option>مشهد مسرحي</option>
+                <option>قصيدة</option>
+              </select>
+            </label>
+            <label>المسودة<textarea name="draft" placeholder="اكتب المسودة هنا..." required></textarea></label>
+            <button type="button" class="btn primary" id="exportLiterature">تصدير مسودة TXT</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Pitch الابتكار (PDF بسيط)</h3>
+          <form id="innovationForm" style="margin-top:.6rem;">
+            <label>المشكلة<textarea name="problem" placeholder="ما المشكلة التي تحلّها؟" required></textarea></label>
+            <label>الحل<textarea name="solution" placeholder="صف الحل المقترح" required></textarea></label>
+            <label>النموذج الأولي<textarea name="prototype" placeholder="كيف يبدو نموذجك؟" required></textarea></label>
+            <label>الأثر المتوقع<textarea name="impact" placeholder="ما الأثر على الطلاب/المجتمع؟" required></textarea></label>
+            <button type="button" class="btn success" id="exportPitch">تصدير Pitch (TXT)</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <h2>عن منصة تميّز</h2>
+      <p class="lead">“تميّز” منصة إلكترونية مبتكرة لإدارة المسابقات المدرسية، تجعل التجربة رقمية ممتعة وسريعة، مع منافسة إيجابية وتحفيز ذكي.</p>
+      <div class="grid">
+        <div class="card"><h3>الرؤية</h3><p class="muted">مدرسة بلا أوراق، مسابقات منظمة، نتائج فورية، وشهادات رقمية.</p></div>
+        <div class="card"><h3>الرسالة</h3><p class="muted">تقديم تجربة تعليمية تنافسية ممتعة، تحفّز الطلاب على الإبداع والتميّز.</p></div>
+        <div class="card"><h3>القيم</h3><p class="muted">الشفافية، السرعة، التحفيز، والابتكار.</p></div>
+      </div>
+    </section>
+
+    <!-- UPCOMING -->
+    <section id="upcoming" class="page">
+      <h2>المسابقات القادمة</h2>
+      <p class="lead">تابع الوقت المتبقي لكل مسابقة.</p>
+      <div id="upcomingList" class="grid"></div>
+    </section>
+
+    <!-- HALL OF FAME -->
+    <section id="hall" class="page">
+      <h2>قاعة الشرف</h2>
+      <p class="lead">أفضل الطلاب عبر جميع المسابقات.</p>
+      <div id="hallList" class="grid"></div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BAR -->
+  <div class="fab">
+    <button class="btn outline" id="exportData">تصدير البيانات</button>
+    <label class="btn outline">استيراد<input type="file" id="importData" accept="application/json" hidden></label>
+    <button class="btn outline" id="seedDemo">إعادة تهيئة (Demo)</button>
+  </div>
+
+  <div id="confetti"></div>
+
+  <script>
+    /* ========== STATE + STORAGE ========== */
+    const LS = {
+      get: (k, d=null) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+      set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+      push: (k, item) => { const a = LS.get(k, []); a.push(item); LS.set(k, a); return a; }
+    };
+
+    const BADGES = {
+      firstRegister: { id: 'firstRegister', label: 'أول تسجيل' },
+      topScore: { id: 'topScore', label: 'نجم الصف (≥ 90)' },
+      threeCompetitions: { id: 'threeCompetitions', label: 'مغامر (3 مشاركات)' },
+      pitchReady: { id: 'pitchReady', label: 'جاهز للتقديم' }
+    };
+
+    const esc = s => (s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+    const rid = () => 'id-' + Math.random().toString(36).slice(2,9);
+    const nextDays = n => { const d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+
+    /* ========== THEME ========== */
+    (function initTheme(){
+      const saved = LS.get('theme','light');
+      document.body.classList.toggle('theme-light', saved==='light');
+      document.getElementById('toggleTheme').onclick = () => {
+        const now = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+        document.body.classList.toggle('theme-light', now==='light');
+        LS.set('theme', now);
+      };
+    })();
+
+    /* ========== NAVIGATION ========== */
+    document.querySelectorAll("[data-page]").forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      document.querySelectorAll(".nav-link").forEach(n => n.classList.remove("active"));
+      document.querySelector(`.nav-link[data-page="${pageId}"]`)?.classList.add("active");
+
+      if (pageId === "competitions") renderCompetitions();
+      if (pageId === "register") renderRegister();
+      if (pageId === "results") { renderResults(); renderLeaderboard(); }
+      if (pageId === "dashboard") renderDashboard();
+      if (pageId === "upcoming") renderUpcoming();
+      if (pageId === "hall") renderHall();
+      if (pageId === "award") { startDeadlineTimer(); }
+      updateStats();
+    }
+
+    /* ========== CONFETTI ========== */
+    function confetti(count=80){
+      const cont = document.getElementById('confetti'); if(!cont) return;
+      const colors = ['#2563eb','#16a34a','#c9a227','#dc2626','#7c3aed'];
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.transform = `translateY(-100vh) rotate(${Math.random()*360}deg)`;
+        el.style.animationDelay = Math.random()*0.8 + 's';
+        cont.appendChild(el);
+        setTimeout(()=>el.remove(), 2400);
+      }
+    }
+
+    /* ========== SEED DEMO ========== */
+    function seed() {
+      LS.set('competitions', [
+        { id: rid(), title: 'مسابقة الرياضيات', desc: 'منطق وتفكير', date: nextDays(7) },
+        { id: rid(), title: 'مسابقة البرمجة', desc: 'خوارزميات ممتعة', date: nextDays(10) },
+        { id: rid(), title: 'مسابقة اللغة العربية', desc: 'بلاغة ونحو', date: nextDays(3) }
+      ]);
+      LS.set('registrations', []);
+      LS.set('scores', []);
+      LS.set('badges', []);
+      LS.set('points', 0);
+      confetti(60);
+      updateStats();
+      renderCompetitions();
+      renderRegister();
+      renderResults();
+      renderLeaderboard();
+      renderDashboard();
+      renderUpcoming();
+      renderHall();
+    }
+
+    if (!LS.get('seeded', false)) { seed(); LS.set('seeded', true); }
+
+    /* ========== STATS ON HOME ========== */
+    function updateStats(){
+      const comps = LS.get('competitions', []);
+      const regs  = LS.get('registrations', []);
+      const scores= LS.get('scores', []);
+      const setText = (id,val) => { const el=document.getElementById(id); if(el) el.textContent = val; };
+      setText('countCompetitions', comps.length);
+      setText('countStudents', regs.length);
+      setText('countScores', scores.length);
+      const badgeCount = LS.get('badges', []).length;
+      const bcEl = document.getElementById('badgeCount');
+      if(bcEl){ bcEl.style.display = badgeCount>0 ? 'inline-block' : 'none'; bcEl.textContent = `${badgeCount} إنجاز`; }
+    }
+    updateStats();
+
+    /* ========== COMPETITIONS ========== */
+    function renderCompetitions(){
+      const list = document.getElementById("competitionsList");
+      const comps = LS.get('competitions', []);
+      if (!list) return;
+      list.innerHTML = comps.map(c => `
+        <div class="card">
+          <h3>${esc(c.title)}</h3>
+          <p class="muted">${esc(c.desc)} — التاريخ: ${c.date}</p>
+          <div class="actions">
+            <button class="btn success" data-pref="${c.id}">سجّل الآن</button>
+          </div>
+        </div>
+      `).join('');
+      list.querySelectorAll('button[data-pref]').forEach(btn=>{
+        btn.onclick = () => { LS.set('prefCompetition', btn.getAttribute('data-pref')); showPage('register'); };
+      });
+    }
+
+    /* ========== REGISTER ========== */
+    function renderRegister(){
+      const select = document.getElementById("competitionSelect");
+      const comps = LS.get('competitions', []);
+      select.innerHTML = comps.map(c => `<option value="${c.id}">${esc(c.title)} — ${c.date}</option>`).join('');
+      const pref = LS.get('prefCompetition', '');
+      if (pref) { select.value = pref; LS.set('prefCompetition',''); }
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const entry = {
+        id: rid(),
+        name: (data.get("name")||'').trim(),
+        email: (data.get("email")||'').trim().toLowerCase(),
+        grade: data.get("grade"),
+        competitionId: data.get("competition")
+      };
+      const alertBox = document.getElementById('formAlert');
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email);
+      if(!entry.name || !entry.email || !emailValid || !entry.grade || !entry.competitionId){
+        alertBox.style.display='block'; alertBox.textContent='من فضلك أكمل جميع الحقول بصيغة صحيحة.'; return;
+      }
+
+      const regs = LS.get('registrations', []);
+      const dup = regs.find(r => r.email===entry.email && r.competitionId===entry.competitionId);
+      if (dup) { alertBox.style.display='block'; alertBox.textContent='مسجّل بالفعل في هذه المسابقة.'; return; }
+
+      LS.push('registrations', entry);
+      // Points + badges
+      LS.set('points', Number(LS.get('points',0))+10);
+      if ((LS.get('badges', [])).length===0) grantBadge('firstRegister');
+      const myCount = LS.get('registrations', []).filter(r=>r.email===entry.email).length;
+      if (myCount>=3) grantBadge('threeCompetitions');
+
+      alertBox.style.display='block'; alertBox.textContent='تم التسجيل بنجاح!'; confetti(100);
+      e.target.reset();
+      updateStats();
+      renderDashboard();
+    });
+
+    function grantBadge(id){
+      const badges = LS.get('badges', []);
+      if (!badges.includes(id)){
+        badges.push(id); LS.set('badges', badges); confetti(60);
+      }
+      updateStats();
+    }
+
+    /* ========== QUICK SCORE API (اختياري للعرض) ========== */
+    // window.addScore('student@example.com', 'COMPETITION_ID', 95)
+    window.addScore = (email, competitionId, score) => {
+      const regs = LS.get('registrations', []);
+      const exists = regs.find(r => r.email===email && r.competitionId===competitionId);
+      if (!exists) return alert('لا يوجد طالب بهذا البريد مسجّل في هذه المسابقة.');
+      const scores = LS.get('scores', []);
+      const idx = scores.findIndex(s=>s.email===email && s.competitionId===competitionId);
+      const rec = { id: rid(), email, competitionId, score: Number(score) };
+      if (idx>=0) scores[idx]=rec; else scores.push(rec);
+      LS.set('scores', scores);
+      if (Number(score)>=90) { grantBadge('topScore'); LS.set('points', Number(LS.get('points',0))+20); }
+      confetti(40); updateStats(); renderResults(); renderLeaderboard(); renderDashboard(); renderHall();
+      alert('تم حفظ الدرجة.');
+    };
+
+    /* ========== RESULTS ========== */
+    function mergedResults(){
+      const regs = LS.get('registrations', []);
+      const comps = LS.get('competitions', []);
+      const scores= LS.get('scores', []);
+      return regs.map(r=>{
+        const c = comps.find(x=>x.id===r.competitionId);
+        const s = scores.find(x=>x.email===r.email && x.competitionId===r.competitionId);
+        return { name:r.name, email:r.email, competitionTitle:c?c.title:'—', score: s? s.score : null };
+      });
+    }
+
+    function renderResults(){
+      const t = document.getElementById("resultsTable");
+      const data = mergedResults();
+      const q = (document.getElementById('searchEmail').value||'').trim().toLowerCase();
+      const rows = data.filter(d=>d.email.toLowerCase().includes(q));
+      t.innerHTML = rows.map(row => `
+        <tr>
+          <td>${esc(row.name)}</td>
+          <td>${esc(row.email)}</td>
+          <td>${esc(row.competitionTitle)}</td>
+          <td><span class="badge ${row.score>=90?'gold':''}">${row.score??'—'}</span></td>
+          <td>
+            <div class="progress"><div style="width:${row.score? row.score : 0}%"></div></div>
+          </td>
+          <td><button class="btn outline" data-cert='${encodeURIComponent(JSON.stringify(row))}'>تحميل</button></td>
+        </tr>
+      `).join('');
+
+      t.querySelectorAll('button[data-cert]').forEach(b=>{
+        b.onclick = () => {
+          const data = JSON.parse(decodeURIComponent(b.getAttribute('data-cert')));
+          const canvas = document.getElementById('certificateCanvas');
+          generateCertificate(canvas, data);
+        };
+      });
+    }
+
+    document.getElementById('searchEmail').addEventListener('input', renderResults);
+    document.getElementById('filterTop').addEventListener('click', ()=>{
+      const t = document.getElementById("resultsTable");
+      const rows = mergedResults().filter(m=>typeof m.score==='number').sort((a,b)=>b.score-a.score).slice(0,10);
+      t.innerHTML = rows.map(row => `
+        <tr>
+          <td>${esc(row.name)}</td>
+          <td>${esc(row.email)}</td>
+          <td>${esc(row.competitionTitle)}</td>
+          <td><span class="badge ${row.score>=90?'gold':''}">${row.score}</span></td>
+          <td><div class="progress"><div style="width:${row.score}%"></div></div></td>
+          <td><button class="btn outline" data-cert='${encodeURIComponent(JSON.stringify(row))}'>تحميل</button></td>
+        </tr>
+      `).join('');
+    });
+
+    /* ========== LEADERBOARD ========== */
+    function renderLeaderboard(){
+      const lb = document.getElementById('leaderboard');
+      const rows = mergedResults().filter(m=>typeof m.score==='number').sort((a,b)=>b.score-a.score).slice(0,20);
+      lb.innerHTML = rows.map((row, idx)=>{
+        const medal = idx===0 ? '🥇' : idx===1 ? '🥈' : idx===2 ? '🥉' : '🎖';
+        return `
+          <tr>
+            <td>${idx+1}</td>
+            <td>${esc(row.name)}</td>
+            <td>${esc(row.competitionTitle)}</td>
+            <td><span class="badge ${idx<3?'gold':''}">${row.score}</span></td>
+            <td>${medal}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* ========== DASHBOARD ========== */
+    function renderDashboard(){
+      document.getElementById('points').textContent = Number(LS.get('points',0));
+      const badges = LS.get('badges', []);
+      document.getElementById('badges').textContent = badges.length;
+
+      const badgeWrap = document.getElementById('studentBadges');
+      badgeWrap.innerHTML = badges.length ? badges.map(id=>`<span class="badge gold">${esc(BADGES[id]?.label || id)}</span>`).join(' ') : '<span class="muted">لا إنجازات بعد.</span>';
+
+      const regs = LS.get('registrations', []);
+      const comps= LS.get('competitions', []);
+      const list = regs.map(r=>{
+        const c = comps.find(x=>x.id===r.competitionId);
+        return `<div class="badge" style="display:block; margin:.25rem 0;">${esc(r.name)} — ${esc(c?.title||'—')} (${esc(r.grade)})</div>`;
+      }).join('');
+      document.getElementById('studentActivities').innerHTML = list || '<div class="muted">لا مشاركات بعد.</div>';
+    }
+
+    /* ========== UPCOMING ========== */
+    function renderUpcoming(){
+      const list = document.getElementById("upcomingList");
+      const comps = LS.get('competitions', []);
+      list.innerHTML = comps.map(c=>{
+        const end = new Date(c.date).getTime();
+        const now = Date.now();
+        const diff = Math.max(0, end-now);
+        const days = Math.floor(diff/(1000*60*60*24));
+        return `
+          <div class="card">
+            <h3>${esc(c.title)}</h3>
+            <p class="muted">تاريخ: ${c.date}</p>
+            <p class="badge green">متبقي: ${days} يوم</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ========== HALL OF FAME ========== */
+    function renderHall(){
+      const regs = LS.get('registrations', []);
+      const scores = LS.get('scores', []);
+      const merged = regs.map(r=>{
+        const sc = scores.find(s=>s.email===r.email && s.competitionId===r.competitionId);
+        return { name:r.name, email:r.email, score: sc?sc.score:0 };
+      });
+      const topByEmail = Object.values(merged.reduce((acc,cur)=>{
+        const key = cur.email;
+        if(!acc[key] || acc[key].score < cur.score) acc[key] = cur;
+        return acc;
+      }, {})).sort((a,b)=>b.score-a.score).slice(0,6);
+
+      document.getElementById("hallList").innerHTML = topByEmail.map(t=>`
+        <div class="card">
+          <h3>${esc(t.name)}</h3>
+          <p class="muted">${esc(t.email)}</p>
+          <p class="badge ${t.score>=90?'gold':'blue'}">أفضل درجة: ${t.score}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ========== AWARD DEADLINE ========== */
+    let deadlineInterval = null;
+    function startDeadlineTimer(){
+      const target = new Date('2025-12-31T23:59:59').getTime();
+      clearInterval(deadlineInterval);
+      function tick(){
+        const d = target - Date.now();
+        const days = Math.max(0, Math.floor(d / (1000*60*60*24)));
+        const hrs = Math.max(0, Math.floor((d / (1000*60*60)) % 24));
+        const min = Math.max(0, Math.floor((d / (1000*60)) % 60));
+        const sec = Math.max(0, Math.floor((d / 1000) % 60));
+        const el = document.getElementById('deadlineTimer');
+        if (el) el.textContent = `${days} يوم ${hrs} ساعة ${min} دقيقة ${sec} ثانية`;
+      }
+      tick(); deadlineInterval = setInterval(tick, 1000);
+    }
+
+    /* ========== CERTIFICATE (Canvas -> PNG) ========== */
+    function generateCertificate(canvas, { name, competitionTitle, score }){
+      const ctx = canvas.getContext('2d'); const W=canvas.width, H=canvas.height;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,W,H);
+
+      // Border
+      ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 12; ctx.strokeRect(30,30,W-60,H-60);
+
+      // Decorations
+      ctx.fillStyle = '#2563eb22'; ctx.beginPath(); ctx.arc(120,120,90,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W-120,H-120,90,0,Math.PI*2); ctx.fill();
+
+      // Title
+      ctx.fillStyle = '#2563eb';
+      ctx.font = 'bold 64px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('شهادة مشاركة', W/2, 160);
+
+      // Subtitle
+      ctx.fillStyle = '#16a34a';
+      ctx.font = 'bold 36px Cairo, sans-serif';
+      ctx.fillText('منصة "تميّز" للمسابقات المدرسية', W/2, 230);
+
+      // Name + Competition + Score
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 50px Cairo, sans-serif'; ctx.fillText(`يُمنح لـ: ${name}`, W/2, 320);
+      ctx.font = '34px Cairo, sans-serif'; ctx.fillText(`لمشاركته في: ${competitionTitle}`, W/2, 390);
+      ctx.fillText(`الدرجة: ${score ?? '—'}`, W/2, 450);
+
+      // Footer
+      ctx.font = '26px Cairo, sans-serif'; ctx.fillStyle = '#64748b'; ctx.fillText('نسخة تجريبية — بدون توقيع رسمي', W/2, 640);
+
+      // Stamp
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(W-200,H-160,70,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 22px Cairo, sans-serif'; ctx.fillText('TAMAYYUZ', W-200, H-155);
+      ctx.fillStyle = '#c9a227'; ctx.fillText('SCHOOL', W-200, H-125);
+
+      // Download
+      const a = document.createElement('a'); a.download = `شهادة-${name}.png`; a.href = canvas.toDataURL('image/png'); a.click();
+    }
+
+    /* ========== EXPORT / IMPORT / SEED DEMO ========== */
+    document.getElementById('exportData').onclick = ()=>{
+      const keys = ['competitions','registrations','scores','badges','points','seeded'];
+      const data = Object.fromEntries(keys.map(k=>[k,LS.get(k,null)]));
+      const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='tamayyuz-data.json'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),500);
+    };
+    document.getElementById('importData').addEventListener('change', async (e)=>{
+      const f=e.target.files[0]; if(!f) return; const text=await f.text();
+      try{ const data=JSON.parse(text); for(const[k,v] of Object.entries(data)) LS.set(k,v);
+        confetti(80); updateStats(); renderCompetitions(); renderRegister(); renderResults(); renderLeaderboard(); renderDashboard(); renderUpcoming(); renderHall(); alert('تم الاستيراد بنجاح.');
+      }catch{ alert('فشل الاستيراد — تأكد من صحة الملف.'); }
+      e.target.value='';
+    });
+    document.getElementById('seedDemo').onclick = ()=>{ seed(); alert('تمت إعادة التهيئة (Demo).'); };
+
+    /* ========== AWARD CONTENT EXPORTS ========== */
+    document.getElementById('exportLiterature').onclick = ()=>{
+      const fd = new FormData(document.getElementById('literatureForm'));
+      const txt = `عنوان: ${fd.get('title')}\nالنوع: ${fd.get('type')}\n\nمسودة:\n${fd.get('draft')}\n`;
+      const blob = new Blob([txt], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='literature-draft.txt'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),500);
+      grantBadge('pitchReady'); confetti(40);
+    };
+
+    document.getElementById('exportPitch').onclick = ()=>{
+      const fd = new FormData(document.getElementById('innovationForm'));
+      const doc = `Pitch الابتكار\n\nالمشكلة:\n${fd.get('problem')}\n\nالحل:\n${fd.get('solution')}\n\nالنموذج الأولي:\n${fd.get('prototype')}\n\nالأثر المتوقع:\n${fd.get('impact')}\n`;
+      const blob = new Blob([doc], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='innovation-pitch.txt'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),500);
+      grantBadge('pitchReady'); confetti(40);
+    };
+
+    /* ========== INITIAL RENDERS ========== */
+    renderCompetitions(); renderRegister(); renderResults(); renderLeaderboard(); renderDashboard(); renderUpcoming(); renderHall(); startDeadlineTimer();
+  </script>
+</body>
+</html>
+
